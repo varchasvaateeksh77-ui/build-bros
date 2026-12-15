@@ -23,3 +23,14 @@ html.bb-no-gl,html.bb-no-gl body{height:auto!important;min-height:100%;overflow:
 .page-template-world.dark .header__logo img{filter:brightness(0) invert(1)}
 .page-template-world.dark.has-open-mobile-menu .header__logo img{filter:none}
 @media(min-width:1366px){.page-template-world.dark.has-open-mobile-menu .header__logo img{filter:brightness(0) invert(1)}}
+
+/* Keep the document usable before (or without) the optional interactive intro. */
+.bb-skip{z-index:2147483646;display:inline-flex;align-items:center;min-height:44px;font:14px/1.1 'Neue Montreal',Arial,sans-serif;text-decoration:none}
+.bb-skip:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+html.bb-native-entered .bb-skip{display:none}
+html.bb-no-gl .bb-atlas:not([data-running]){height:auto;min-height:100dvh;overflow:auto}
+.bb-atlas:not([data-running]) header{position:relative}
+.bb-atlas:not([data-running]) .atlas-stage{height:auto;overflow:visible;touch-action:auto}
+.bb-atlas:not([data-running]) .atlas-field{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.4rem;position:relative;height:auto;padding:1.5rem;pointer-events:auto}
+.bb-atlas:not([data-running]) .atlas-card{position:static;max-width:none;transform:none}
+.bb-atlas:not([data-running]) .atlas-globe,.bb-atlas:not([data-running]) .atlas-hint{display:none}
