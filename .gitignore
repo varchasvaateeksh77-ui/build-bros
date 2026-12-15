@@ -1,8 +1,0 @@
-.env
-.env.*
-.netlify/
-node_modules/
-publication/
-dist/
-*.zip
-*.tar.gz

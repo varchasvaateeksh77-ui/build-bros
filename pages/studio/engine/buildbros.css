@@ -1,0 +1,25 @@
+.header__logo img{display:block;width:clamp(94px,11vw,168px);height:auto}.loader__box>div{font-variant-numeric:tabular-nums}.bb-static{display:none}.bb-static:target{display:block!important;position:fixed;inset:0;z-index:99999;padding:min(12vw,100px);background:#f8d8d8;color:#1b1b1b;overflow:auto}.bb-static a{color:inherit;margin-right:1rem}.bb-static h1{font-size:clamp(2rem,10vw,7rem)}.bb-static h2{font-size:2rem}.bb-static img{max-width:14rem}
+.bb-fallback{display:none}.bb-skip{position:fixed;z-index:9998;bottom:1.4rem;left:1.4rem;padding:.75em 1em;background:#fff;color:#242020;border:1px solid;border-radius:2em;cursor:pointer}.bb-skip[hidden]{display:none!important}
+html.bb-no-gl,html.bb-no-gl body{height:auto!important;min-height:100%;overflow:auto!important}.bb-no-gl .bb-skip{display:none}.bb-no-gl .bb-fallback{display:block;position:absolute;inset:0;z-index:99999;min-height:100dvh;overflow:auto;background:#f8d8d8;color:#242020;font-family:'Neue Montreal',Arial,sans-serif}
+.bb-fallback *{box-sizing:border-box}.bb-fallback a{color:inherit}.bb-fallback header{padding:clamp(16px,4vw,60px);display:flex;justify-content:space-between;gap:1rem;align-items:center}.bb-fallback header img{width:min(31vw,155px);height:auto}.bb-fallback nav{display:flex;gap:clamp(.5rem,2.8vw,2.5rem);font-size:clamp(.76rem,1.5vw,1.1rem)}.bb-fallback main{max-width:78rem;margin:0 auto;padding:4vh clamp(18px,7vw,103px) 9vh}.bb-fallback h1{font:clamp(3rem,11.4vw,10rem)/.91 'Saol Display',Georgia,serif;letter-spacing:-.07em;margin:.34em 0 .22em}.bb-fallback p{font-size:clamp(1rem,2vw,1.35rem);max-width:38em}.bb-fallback .bb-intro{min-height:73vh;display:grid;place-items:center;text-align:center}.bb-intro .loader__eyes{position:static!important;display:block;width:min(58vw,270px);height:auto;margin:auto;transform:none!important}.bb-intro .js-eyes-heart{display:none}.bb-intro .js-eyes-normal{animation:bb-eye 5s ease-in-out infinite}.bb-intro [class*="js-eyes-eyelid"]{display:none}.bb-intro p{margin:0 auto 1.1rem}.bb-fallback button,.bb-pill{display:inline-block;font:inherit;padding:.7em 1.15em;border:1px solid currentColor;border-radius:5rem;background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+.bb-fallback .bb-project{display:block;max-width:48rem;margin-top:3vh}.bb-fallback .bb-project img{width:100%;display:block;border-radius:2px}.bb-note{font-size:.85rem!important;margin-top:2.5rem}.bb-entered .bb-intro{display:none}.bb-home-content{display:none}.bb-entered .bb-home-content{display:block}@keyframes bb-eye{0%,100%{transform:translateX(0)}42%{transform:translateX(4px)}70%{transform:translateX(-3px)}}@media(prefers-reduced-motion:reduce){.bb-intro .js-eyes-normal{animation:none}}
+
+.bb-no-gl body>*:not(.bb-fallback):not(script):not(style){display:none!important}
+
+/* Visible only while the document is in browser fullscreen. */
+.bb-exit-fullscreen[hidden]{display:none!important}
+.bb-exit-fullscreen,.bb-no-gl body>.bb-exit-fullscreen:not([hidden]){position:fixed;display:block;z-index:100001;right:max(.75rem,env(safe-area-inset-right));bottom:max(.75rem,env(safe-area-inset-bottom));min-height:44px;padding:.45rem .8rem;border:1px solid #ffffff59;border-radius:999px;background:#191818e8;color:#fff;font:13px/1.2 'Neue Montreal',Arial,sans-serif;cursor:pointer}
+.bb-exit-fullscreen:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Utility attribution in the menu. Uses the existing footer fade-in. */
+.menu__footer a.bb-menu-credit{display:block;width:fit-content;margin:0 0 .25rem auto;padding:.3rem 0;color:inherit;font:inherit;font-size:.82rem;line-height:1.25;text-transform:none;letter-spacing:.015em}
+.menu__footer a.bb-menu-credit:hover,.bb-menu-credit-fallback:hover{text-decoration:underline;text-underline-offset:.22em}
+.bb-menu-credit:focus-visible,.bb-menu-credit-fallback:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.bb-fallback-nav{display:grid;justify-items:end}
+.bb-fallback .bb-menu-credit-fallback{display:inline-flex;align-items:center;font:inherit;font-size:.82rem;min-height:2rem;line-height:1.2;text-underline-offset:.22em}
+@media(max-width:767px){.menu__footer a.bb-menu-credit,.bb-fallback .bb-menu-credit-fallback{min-height:44px;display:flex;align-items:center;margin-bottom:0}.bb-fallback header{align-items:flex-start}.bb-fallback-nav nav{flex-wrap:wrap;justify-content:flex-end}}
+
+/* World is dark; restore the same contrast behavior for the branded image as the original vector. */
+.page-template-world.dark .header__logo img{filter:brightness(0) invert(1)}
+.page-template-world.dark.has-open-mobile-menu .header__logo img{filter:none}
+@media(min-width:1366px){.page-template-world.dark.has-open-mobile-menu .header__logo img{filter:brightness(0) invert(1)}}

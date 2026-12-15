@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Build Bros Studio",
+  "short_name": "Build Bros",
+  "description": "Independent software studio",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8d8d8",
+  "theme_color": "#f8d8d8",
+  "icons": [
+    {"src": "/engine/images/buildbros-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/engine/images/buildbros-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
