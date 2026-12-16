@@ -28,17 +28,26 @@ let lenis=null;const initLenis=()=>{if(reduce()){if(lenis){lenis.destroy();lenis
 try{motionOverride=localStorage.getItem('teds-motion')==='quiet'}catch(e){}
 const reduce=()=>mq.matches||motionOverride;
 function ensure(fn,key){const img=new Image;img.onload=()=>{fn(img);schedule()};img.src=a+key+'.webp';return img}
-for(const key of ['start','rest','explode','finish','plate'])ensure(i=>{posters[key]=i},key);
+const asked=new Set();
+function prime(key){if(asked.has(key))return;asked.add(key);ensure(i=>{posters[key]=i},key)}
+prime('start');prime('rest');
 function schedule(){if(!raf)raf=requestAnimationFrame(frame)}
+const link=navigator.connection||{},hdOpening=matchMedia('(min-width:950px)').matches&&!link.saveData&&link.effectiveType==='4g'&&Number(link.downlink)>=8&&(navigator.deviceMemory||4)>=4;
+document.documentElement.dataset.openingQuality=hdOpening?'studio':'standard';
 function sheet(m,k){const id=m+k;if(sheets.has(id)){const v=sheets.get(id);sheets.delete(id);sheets.set(id,v);return v}
- const v={im:null};sheets.set(id,v);v.node=ensure(im=>{v.im=im},m+'-'+String(k).padStart(2,'0'));
+ const v={im:null};sheets.set(id,v);v.node=ensure(im=>{v.im=im},(m==='a'&&hdOpening?'counter':m)+'-'+String(k).padStart(2,'0'));
  if(sheets.size>16){for(const [key,val] of sheets){if(val.im&&key!==id){sheets.delete(key);break}}}
  return v;
 }
 function draw(id,index,x,y,w,alpha=1){const G=Math.floor(index/4),tile=index%4,o=sheet(id,G);
- if(!o.im)return false;ctx.globalAlpha=alpha;ctx.drawImage(o.im,(tile%2)*480,Math.floor(tile/2)*480,480,480,x,y,w,w);ctx.globalAlpha=1;return true;
+ if(!o.im)return false;ctx.globalAlpha=alpha;
+ if(id==='a'&&o.im.naturalWidth===1024){
+   // Each original 1024px frame has transparent margins removed losslessly.
+   ctx.drawImage(o.im,(tile%2)*512,Math.floor(tile/2)*832,512,832,x+w*.25,y,w*.5,w*.8125);
+ }else ctx.drawImage(o.im,(tile%2)*480,Math.floor(tile/2)*480,480,480,x,y,w,w);
+ ctx.globalAlpha=1;return true;
 }
-function poster(key,x,y,w,alpha=1){const im=posters[key]||posters.rest||posters.start;if(im){ctx.globalAlpha=alpha;ctx.drawImage(im,x,y,w,w);ctx.globalAlpha=1;return true}return false}
+function poster(key,x,y,w,alpha=1){const im=posters[key]||posters.rest||posters.start;if(im){ctx.globalAlpha=alpha;ctx.drawImage(im,x,y,w,w);ctx.globalAlpha=1;return Boolean(posters[key])}return false}
 function film(id,t,x,y,w,fallback){
  const o=seq[id],index=clamp(t/o.duration)*(o.count-1),i=Math.floor(index),p=index-i,g=Math.floor(i/4);
  if(draw(id,i,x,y,w)){decoded=p<=.08||i>=o.count-1||draw(id,i+1,x,y,w,p)}else {decoded=false;if(!draw(id,Math.min(i+4,o.count-1),x,y,w))poster(fallback,x,y,w);}
@@ -56,10 +65,16 @@ $('#visit').onclick=()=>show('<p class="kicker">Ted’s Smashin Burgers</p><h2 i
 function hookJump(){const s=$('#to-story'),m=$('#to-menu');if(s)s.onclick=e=>{e.preventDefault();dialog.close();go(0,false)};if(m)m.onclick=()=>dialog.close()}
 all('[data-nav]').forEach(n=>n.addEventListener('click',()=>{category=n.dataset.nav;menu()}));
 const buttons={};for(const id in PP){let b=document.createElement('button');b.className='linebtn';b.dataset.line=id;b.setAttribute('aria-label','Details for '+byId[id][1]);b.innerHTML='<small>'+names[id]+'</small>';b.onclick=()=>item(id);$('#selects').append(b);buttons[id]=b}
+const crownEdges=[0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03333, 0.05417, 0.09375, 0.14375, 0.20417, 0.27083, 0.33958, 0.4, 0.43958, 0.45833, 0.45833, 0.45833, 0.45833, 0.45833, 0.45833, 0.45833, 0.45833, 0.45833];
 function geometry(s){let k=e3(step(s,.02,.14));
- const size=small?mix(Math.min(W*1.49,H*.78),Math.min(W*1.26,H*.66),k):mix(748,791,k)*u;
- const cx=small?mix(W*.5,W*.398,k):W*.5+mix(4,-16,k)*u;
- const yy=small?mix(H*.23,H*.205,k):H*.5+mix(-321,-289,k)*u;
+ // On entry the camera belongs to the printed counter poster. It trucks to the center
+ // of the dark stage on the same timeline as the exploded burger; reversing retraces it.
+ const short=small&&H<610;
+ const w0=small?Math.min(W*2.25,H*(short?.82:1.12)):Math.min(W*1.06,H*2.1);
+ const focusX=small?W*.515:W*.697,focusY=small?H*(short?.505:.47):H*.525;
+ const size=mix(w0,small?Math.min(W*1.26,H*.66):791*u,k);
+ const cx=mix(focusX,small?W*.398:W*.5-16*u,k);
+ const yy=mix(focusY-w0*.635,small?H*.205:H*.5-289*u,k);
  const pw=small?W*1.01:1440*u,ph=pw*.5625;
  const top=small?Math.max(H*.38,H*.53-ph*.21):H*.5-244*u;
  return {size,cx,yy,pw,ph,top,left:(W-pw)/2};
@@ -86,17 +101,29 @@ function timeline(s,introT){
  if(s<=.75)return ['c',3.30*step(s,.55,.75),'explode','pour'];
  return ['c',3.3,'finish','lineup'];
 }
+function kEntry(s){return e3(step(s,.02,.14))}
 function frame(now){
  raf=0;
- if(introStart<0&&posters.start){$('#early').hidden=true;introStart=now;sheet('a',0);sheet('a',1)}
- if(!stageWasReady&&posters.rest){stageWasReady=true;sheet('b',0);sheet('b',1);sheet('b',8);sheet('b',10);sheet('c',0);sheet('c',10)}
- let s=clamp((scrollY-story.offsetTop)/scrollSpan());if(s>.00035)introDone=true;
+ if(introStart<0&&posters.start){$('#early').hidden=true;introStart=now;if(!reduce()){sheet('a',0);sheet('a',1)}}
+ 
+ let s=clamp((scrollY-story.offsetTop)/scrollSpan());if(s>.00035){introDone=true;if(!stageWasReady){stageWasReady=true;prime('explode');if(!reduce()){sheet('b',0);sheet('b',1)}}}
+ if(s>.33){prime('finish');prime('plate');}
  const introT=introDone||reduce()?4.24:introStart<0?0:Math.min((now-introStart)/1000,4.24);
  if(reduce())s=s<.18?0:s<.55?.48:s<.77?.75:1;
  const [mode,t,fallback,beat]=timeline(s,introT),g=geometry(s),land=e3(step(s,.75,.85)),plateOpacity=fade(s,.765,.845);
  let w=g.size,x=g.cx-w/2,y=g.yy;const stand=PP.fully;const raise=(small?44:78*u)*(s===0?fade(introT,1.5,4.2):1-fade(s,.21,.35));y-=raise;
+
+ if(s===0&&introT<4.24){
+   // Follow the actual silhouette of the falling ingredients with the lens.
+   const n=clamp(introT/4.24)*51,lo=Math.floor(n),bb=mix(crownEdges[lo],crownEdges[Math.min(51,lo+1)],n-lo);
+   const end=crownEdges[51],hi=.767,limit=small?H*.455:H*.67;
+   const aligned=g.yy+g.size*(end+hi)*.5;
+   const shot=Math.min(g.size,limit/(hi-bb));y=aligned-shot*(bb+hi)*.5;
+   w=shot;x=g.cx-shot*.5;
+ }
  const ww=small?g.pw*.127/.39:g.pw*.143/.39;
  const tx=g.left+g.pw*stand[0]-ww*.5,ty=g.top+g.ph*stand[1]-ww*.755;
+ if((s!==0||introT>=4.24)&&s<.14)y+=raise*(1-kEntry(s));
  x=mix(x,tx,land);y=mix(y,ty,land);w=mix(w,ww,land);
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);
  if(plateOpacity>.0001&&posters.plate){ctx.globalAlpha=plateOpacity;ctx.drawImage(posters.plate,g.left,g.top,g.pw,g.ph);ctx.globalAlpha=1}
@@ -106,12 +133,15 @@ function frame(now){
  if(mode==='b'&&t<.25)poster('rest',x,y,w,1-fade(t,0,.25));
  if(mode==='c'&&t<.266)poster('explode',x,y,w,1-fade(t,0,.266));}
  visible($('#u1'),1-fade(s,.02,.085),-step(s,0,.1)*60*u);
+ const paper=1-fade(s,.025,.125); const field=$('#printfield'); field.style.opacity=paper; field.style.visibility=paper>.001?'visible':'hidden'; document.body.classList.toggle('onpaper',paper>.51&&scrollY<scrollSpan());
  const section2=fade(s,.06,.12)*(1-fade(s,.60,.72));visible($('#u2'),Math.max(section2,fade(s,.36,.40)*(1-fade(s,.54,.61))));
  visible($('.u2top'),section2,26*u*(1-fade(s,.06,.13))-e3(step(s,.60,.72))*.28*H);
  const arrows=fade(s,.10,.14)*(1-fade(s,.58,.66));visible($('.prev'),arrows);visible($('.next'),arrows);
  layers(s,x,y,w);
  const tagsOpacity=fade(s,.83,.89),section3=fade(s,.80,.88);visible($('#u3'),Math.max(section3,tagsOpacity));visible($('.u3top'),section3,30*u*(1-section3));visible($('#selects'),tagsOpacity);positionButtons(g,tagsOpacity,s);
  const chap=s<.08?0:s<.77?1:2;all('[data-target]').forEach((b,i)=>{b.classList.toggle('on',i===chap);b.setAttribute('aria-pressed',String(i===chap))});
+ if(s===0&&t>=4.23&&posters.rest)decoded=true;
+ if(plateOpacity>.01&&!posters.plate)decoded=false;
  screen.dataset.frameReady=decoded?'yes':'no';screen.dataset.beat=beat;screen.dataset.progress=s.toFixed(4);screen.dataset.filmTime=t.toFixed(3);screen.dataset.plate=plateOpacity.toFixed(3);screen.dataset.landed=land.toFixed(3);
  if(!introDone&&introT<4.24&&!reduce())schedule();
 }
